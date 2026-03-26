@@ -1,6 +1,5 @@
 package cz.uhk.fimschedule.data
 
-import android.content.Context
 import androidx.room.*
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
@@ -46,36 +45,22 @@ interface ScheduleDao {
 
 /**
  * Hlavní třída databáze (Room Database).
+ * Instance je nyní spravována pomocí Koin DI v AppModule.kt.
  */
 @Database(entities = [CachedSchedule::class], version = 1, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun scheduleDao(): ScheduleDao
-
-    companion object {
-        // Implementace návrhového vzoru Singleton
-        @Volatile
-        private var INSTANCE: AppDatabase? = null
-
-        fun getDatabase(context: Context): AppDatabase {
-            return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
-                    context.applicationContext,
-                    AppDatabase::class.java,
-                    "schedule_database"
-                ).build()
-                INSTANCE = instance
-                instance
-            }
-        }
-    }
 }
 
 /**
  * Repozitář slouží jako prostředník mezi datovými zdroji a ViewModelu.
  * Zajišťuje logiku cachování a parsování dat.
+ * Závislost na DAO a Moshi je nyní vstříknuta pomocí Koin.
  */
-class ScheduleRepository(private val dao: ScheduleDao) {
-    private val moshi = Moshi.Builder().build()
+class ScheduleRepository(
+    private val dao: ScheduleDao,
+    private val moshi: Moshi
+) {
     // Definice typu pro seznam (List<StagItem>) pro Moshi adaptér
     private val listType = Types.newParameterizedType(List::class.java, StagItem::class.java)
     private val adapter = moshi.adapter<List<StagItem>>(listType)
@@ -109,8 +94,6 @@ class ScheduleRepository(private val dao: ScheduleDao) {
 
     /**
      * Převede seznam objektů na JSON a uloží do DB.
-     * Díky OnConflictStrategy.REPLACE se existující záznam přepíše novým,
-     * který obsahuje čerstvý timestamp.
      */
     suspend fun cacheItems(roomCode: String, items: List<StagItem>) {
         val json = adapter.toJson(items)

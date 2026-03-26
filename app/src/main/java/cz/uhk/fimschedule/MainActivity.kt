@@ -4,10 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.uhk.fimschedule.data.ScheduleViewModel
 import cz.uhk.fimschedule.ui.ScheduleScreen
 import cz.uhk.fimschedule.ui.theme.FimScheduleTheme
+import org.koin.androidx.compose.koinViewModel
 
 /**
  * Hlavní a jediná aktivita aplikace (Single Activity Architecture).
@@ -26,9 +26,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             // Aplikujeme téma definované v ui/theme/Theme.kt
             FimScheduleTheme {
-                // Inicializace ViewModelu. Compose zajistí, že ViewModel zůstane
-                // stejný i při otočení obrazovky (rekonstrukci Activity).
-                val viewModel: ScheduleViewModel = viewModel()
+                // Inicializace ViewModelu pomocí Koin.
+                // Koin se postará o vytvoření ViewModelu a vstříknutí potřebných závislostí.
+                val viewModel: ScheduleViewModel = koinViewModel()
                 // Hlavní obrazovka aplikace
                 ScheduleScreen(viewModel)
             }

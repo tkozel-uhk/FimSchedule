@@ -13,13 +13,11 @@ import kotlinx.coroutines.launch
  * ViewModel spravuje stav uživatelského rozhraní (UI State) nezávisle na životním cyklu Activity.
  * Díky AndroidViewModel máme přístup k aplikačnímu kontextu (např. pro načítání stringů z R).
  */
-class ScheduleViewModel(application: Application) : AndroidViewModel(application) {
-    // Služba pro síťovou komunikaci (přes Retrofit)
-    private val service = RetrofitInstance.stagService
-    // Databáze pro ukládání dat do mezipaměti (Room)
-    private val db = AppDatabase.getDatabase(application)
-    // Repozitář, který zapouzdřuje logiku výběru zdroje dat (DB vs Síť)
-    private val repository = ScheduleRepository(db.scheduleDao())
+class ScheduleViewModel(
+    application: Application,
+    private val repository: ScheduleRepository,
+    private val service: StagService
+) : AndroidViewModel(application) {
 
     /**
      * _uiState je "vnitřní" (mutable) proud dat, který měníme uvnitř ViewModelu.
