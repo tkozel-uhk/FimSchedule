@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.FimSchedule" parent="Theme.MaterialComponents.Light" />
+</resources>

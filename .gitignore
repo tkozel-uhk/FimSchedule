@@ -1,0 +1,29 @@
+# Build artifacts
+/build
+/.gradle
+/.cxx
+/.externalNativeBuild
+
+# IDE settings
+/.idea/
+*.iml
+
+# Local configuration
+/local.properties
+/captures
+/.navigation/
+
+# OS and User files
+.DS_Store
+Thumbs.db
+*.user
+*.suo
+*.bak
+
+# Log files
+*.log
+
+# Keystores and secrets
+*.jks
+*.keystore
+/google-services.json

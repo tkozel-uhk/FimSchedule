@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">FimSchedule</string>
+    <string name="app_title">Prohlížeč rozvrhu</string>
+    <string name="variant_list">Seznam</string>
+    <string name="variant_timetable">Tabulka</string>
+    <string name="menu_content_description">Menu</string>
+    <string name="room_code_label">Kód místnosti</string>
+    <string name="room_code_placeholder">např. J1</string>
+    <string name="load_button">Načíst</string>
+    <string name="idle_message">Zadejte kód místnosti (např. J1) a klikněte na tlačítko.</string>
+    <string name="error_loading">Chyba při načítání dat</string>
+    <string name="retry_button">Zkusit znovu</string>
+    <string name="empty_schedule">Žádné aktivity pro tuto místnost nebyly nalezeny.</string>
+    <string name="unknown_activity">Beze jména</string>
+    <string name="day_monday">Po</string>
+    <string name="day_tuesday">Út</string>
+    <string name="day_wednesday">St</string>
+    <string name="day_thursday">Čt</string>
+    <string name="day_friday">Pá</string>
+    <string name="error_api_communication">Chyba při komunikaci se serverem</string>
+</resources>

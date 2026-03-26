@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- White base for the icon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,24h60v60h-60z" />
+
+    <!-- Top header (blue) -->
+    <path
+        android:fillColor="#009FDF"
+        android:pathData="M24,24h60v12h-60z" />
+
+    <!-- Table lines -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,24h60v60h-60z"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFF" />
+
+    <!-- Horizontal lines -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,48h60 M24,60h60 M24,72h60"
+        android:strokeWidth="1.5"
+        android:strokeColor="#009FDF" />
+
+    <!-- Vertical lines -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M39,36v48 M54,36v48 M69,36v48"
+        android:strokeWidth="1.5"
+        android:strokeColor="#009FDF" />
+
+    <!-- Highlights or "data" items in the schedule -->
+    <path
+        android:fillColor="#009FDF"
+        android:pathData="M27,49h9v8h-9z M42,61h9v8h-9z M57,37h9v8h-9z M72,73h9v8h-9z" />
+</vector>
